@@ -1,5 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Private S3 origin and HTTPS CloudFront distribution for the QuakeLens static map app.
+Parameters:
+  SnapshotScheduleState:
+    Type: String
+    Default: ENABLED
+    AllowedValues: [ENABLED, DISABLED]
+    Description: Disable scheduled ingestion while investigating or rolling back a release.
 Resources:
   SiteBucket:
     Type: AWS::S3::Bucket
@@ -71,7 +77,304 @@ Resources:
             Condition:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+          # Older copies of the release script sync the bucket root with --delete.
+          - Sid: PreserveScheduledCatalogs
+            Effect: Deny
+            Principal: '*'
+            Action: [s3:DeleteObject, s3:DeleteObjectVersion]
+            Resource: !Sub '${SiteBucket.Arn}/snapshots/*'
+  SnapshotLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+  SnapshotWriterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: PublishCatalogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject]
+                Resource:
+                  - !Sub '${SiteBucket.Arn}/snapshots/all_day.geojson'
+                  - !Sub '${SiteBucket.Arn}/snapshots/all_week.geojson'
+                  - !Sub '${SiteBucket.Arn}/snapshots/all_month.geojson'
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt SnapshotLogGroup.Arn
+  SnapshotWriter:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Architectures: [x86_64]
+      MemorySize: 512
+      Timeout: 120
+      Role: !GetAtt SnapshotWriterRole.Arn
+      LoggingConfig:
+        LogGroup: !Ref SnapshotLogGroup
+      Environment:
+        Variables:
+          SNAPSHOT_BUCKET: !Ref SiteBucket
+      Code:
+        # CloudFormation publishes this source as index.py. The tests execute this block verbatim.
+        ZipFile: |
+          import http.client
+          import json
+          import os
+          import sys
+          import time
+          from urllib import error, parse, request
+
+          import boto3
+          from botocore.config import Config
+          from botocore.exceptions import ClientError
+
+
+          FEEDS = ("all_day", "all_week", "all_month")
+          BASE = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/"
+          MAX_BYTES = 24 * 1024 * 1024
+          MAX_AGE = 15 * 60 * 1000
+          SKEW = 5 * 60 * 1000
+          S3_CONFIG = Config(connect_timeout=3, read_timeout=4, retries={"total_max_attempts": 1})
+
+
+          class FeedError(ValueError):
+              """An input cannot be safely published."""
+
+
+          class TemporaryFeedError(FeedError):
+              """One bounded retry is appropriate."""
+
+
+          class RejectRedirect(request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+
+          def milliseconds():
+              return time.time_ns() // 1_000_000
+
+
+          def number(value):
+              return type(value) in (float, int) and -sys.float_info.max <= value <= sys.float_info.max
+
+
+          def valid_timestamp(value):
+              return type(value) is int and 0 < value <= 8_640_000_000_000_000
+
+
+          def usgs_link(value):
+              if not isinstance(value, str) or not value or any(ord(c) <= 32 or c == "\\" for c in value):
+                  return False
+              try:
+                  url = parse.urlsplit(value)
+                  return url.scheme == "https" and url.netloc.lower() in ("earthquake.usgs.gov", "earthquake.usgs.gov:443")
+              except ValueError:
+                  return False
+
+
+          def validate(data, feed, now):
+              if not isinstance(data, dict) or data.get("type") != "FeatureCollection":
+                  raise FeedError("collection")
+              meta, features = data.get("metadata"), data.get("features")
+              if not isinstance(meta, dict) or not isinstance(features, list):
+                  raise FeedError("structure")
+              generated, count = meta.get("generated"), meta.get("count")
+              if not valid_timestamp(generated) or not -SKEW <= now - generated <= MAX_AGE:
+                  raise FeedError("source_age")
+              if type(count) is not int or count != len(features):
+                  raise FeedError("count")
+              if meta.get("url") is not None and meta["url"] != BASE + feed + ".geojson":
+                  raise FeedError("feed_url")
+              ids = set()
+              for event in features:
+                  if not isinstance(event, dict) or event.get("type") != "Feature":
+                      raise FeedError("feature")
+                  eid = event.get("id")
+                  if not isinstance(eid, str) or not eid.strip() or eid in ids:
+                      raise FeedError("event_id")
+                  ids.add(eid)
+                  geometry, props = event.get("geometry"), event.get("properties")
+                  if not isinstance(geometry, dict) or geometry.get("type") != "Point" or not isinstance(props, dict):
+                      raise FeedError("event_structure")
+                  coords = geometry.get("coordinates")
+                  if not isinstance(coords, list) or len(coords) != 3 or not all(number(v) for v in coords):
+                      raise FeedError("coordinates")
+                  if not -180 <= coords[0] <= 180 or not -90 <= coords[1] <= 90:
+                      raise FeedError("coordinate_range")
+                  if "mag" not in props or (props["mag"] is not None and not number(props["mag"])):
+                      raise FeedError("magnitude")
+                  if not valid_timestamp(props.get("time")) or props["time"] > generated + SKEW:
+                      raise FeedError("event_time")
+                  if props.get("url") is not None and not usgs_link(props["url"]):
+                      raise FeedError("event_url")
+                  if props.get("place") is not None and not isinstance(props["place"], str):
+                      raise FeedError("place")
+              return generated
+
+
+          def fetch(feed, opener):
+              endpoint = BASE + feed + ".geojson"
+              req = request.Request(endpoint, headers={"Accept": "application/geo+json, application/json", "User-Agent": "QuakeLens-Snapshot/1"})
+              deadline = time.monotonic() + 10
+              try:
+                  with opener.open(req, timeout=4) as response:
+                      if response.status != 200 or response.geturl() != endpoint:
+                          raise FeedError("unexpected_response")
+                      if response.headers.get_content_type() not in ("application/json", "application/geo+json", "application/vnd.geo+json"):
+                          raise FeedError("response_type")
+                      length = response.headers.get("Content-Length")
+                      if length is not None and (not length.isdecimal() or int(length) > MAX_BYTES):
+                          raise FeedError("response_length")
+                      body = bytearray()
+                      while True:
+                          if time.monotonic() >= deadline:
+                              raise TemporaryFeedError("read_deadline")
+                          chunk = response.read1(min(65536, MAX_BYTES + 1 - len(body)))
+                          if not chunk:
+                              break
+                          body.extend(chunk)
+                          if len(body) > MAX_BYTES:
+                              raise FeedError("response_length")
+                      if length is not None and len(body) != int(length):
+                          raise TemporaryFeedError("incomplete_response")
+              except error.HTTPError as exc:
+                  exc.close()
+                  if exc.code in (408, 429) or 500 <= exc.code < 600:
+                      raise TemporaryFeedError("upstream_transient") from None
+                  raise FeedError("upstream_rejected") from None
+              except (error.URLError, OSError, http.client.HTTPException) as exc:
+                  raise TemporaryFeedError("upstream_network") from None
+              return json.loads(body, parse_constant=reject_nonfinite)
+
+
+          def reject_nonfinite(value):
+              raise FeedError("nonfinite_json")
+
+
+          def write_snapshot(client, bucket, key, data, generated, retrieved):
+              body = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
+              params = dict(Bucket=bucket, Key=key, Body=body, ContentType="application/json",
+                            CacheControl="public,max-age=0,s-maxage=60,must-revalidate",
+                            Metadata={"source-generated-ms": str(generated), "retrieved-ms": str(retrieved)})
+              for attempt in range(2):
+                  try:
+                      previous = client.head_object(Bucket=bucket, Key=key)
+                  except ClientError as exc:
+                      # Without ListBucket both an absent key and access denial can look like 403.
+                      # A create-only PUT is safe in either case.
+                      if exc.response["ResponseMetadata"]["HTTPStatusCode"] not in (403, 404):
+                          raise
+                      condition = {"IfNoneMatch": "*"}
+                  else:
+                      timestamp = previous.get("Metadata", {}).get("source-generated-ms", "")
+                      if not timestamp.isdecimal() or not valid_timestamp(int(timestamp)):
+                          raise FeedError("stored_metadata")
+                      if generated <= int(timestamp):
+                          return "unchanged"
+                      condition = {"IfMatch": previous["ETag"]}
+                  try:
+                      client.put_object(**params, **condition)
+                      return "published"
+                  except ClientError as exc:
+                      if not attempt and exc.response["ResponseMetadata"]["HTTPStatusCode"] in (404, 409, 412):
+                          continue
+                      raise
+
+
+          def refresh(feed, opener, client, bucket):
+              for attempt in range(2):
+                  try:
+                      data = fetch(feed, opener)
+                      break
+                  except TemporaryFeedError:
+                      if attempt:
+                          raise
+                      time.sleep(0.25)
+              retrieved = milliseconds()
+              generated = validate(data, feed, retrieved)
+              data["quakelens"] = {"schemaVersion": 1, "feed": feed, "retrievedAt": retrieved}
+              outcome = write_snapshot(client, bucket, "snapshots/" + feed + ".geojson", data, generated, retrieved)
+              return {"outcome": outcome, "sourceGenerated": generated, "count": len(data["features"])}
+
+
+          def handler(event, context):
+              bucket = os.environ["SNAPSHOT_BUCKET"]
+              client = boto3.client("s3", config=S3_CONFIG)
+              opener = request.build_opener(RejectRedirect())
+              failed = []
+              for feed in FEEDS:
+                  try:
+                      result = refresh(feed, opener, client, bucket)
+                  except Exception as exc:
+                      failed.append(feed)
+                      reason = str(exc) if isinstance(exc, FeedError) else type(exc).__name__
+                      result = {"outcome": "failed", "reason": reason}
+                  print(json.dumps({"feed": feed, **result}, separators=(",", ":")))
+              if failed:
+                  raise RuntimeError("Snapshot refresh failed: " + ", ".join(failed))
+  SnapshotInvokeConfig:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      FunctionName: !Ref SnapshotWriter
+      Qualifier: '$LATEST'
+      MaximumEventAgeInSeconds: 600
+      MaximumRetryAttempts: 0
+  SnapshotScheduleGroup:
+    Type: AWS::Scheduler::ScheduleGroup
+  SnapshotSchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !GetAtt SnapshotScheduleGroup.Arn
+      Policies:
+        - PolicyName: InvokeSnapshotWriter
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt SnapshotWriter.Arn
+  SnapshotSchedule:
+    Type: AWS::Scheduler::Schedule
+    DependsOn: SnapshotInvokeConfig
+    Properties:
+      GroupName: !Ref SnapshotScheduleGroup
+      State: !Ref SnapshotScheduleState
+      ScheduleExpression: rate(15 minutes)
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt SnapshotWriter.Arn
+        RoleArn: !GetAtt SnapshotSchedulerRole.Arn
+        RetryPolicy:
+          MaximumEventAgeInSeconds: 600
+          MaximumRetryAttempts: 1
 Outputs:
+  SnapshotFunctionName:
+    Value: !Ref SnapshotWriter
+  SnapshotLogGroupName:
+    Value: !Ref SnapshotLogGroup
+  SnapshotScheduleName:
+    Value: !Ref SnapshotSchedule
+  SnapshotScheduleGroupName:
+    Value: !Ref SnapshotScheduleGroup
   SiteBucketName:
     Description: Upload the contents of the site folder to this private bucket.
     Value: !Ref SiteBucket

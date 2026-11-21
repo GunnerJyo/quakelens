@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {"title": "SYNTHETIC AUTOMATED TEST ONLY", "generated": 1795251600000, "count": 4},
+  "features": [
+    {"type":"Feature","id":"fixture-a","geometry":{"type":"Point","coordinates":[-24,18,12]},"properties":{"type":"earthquake","mag":5.5,"place":"Synthetic test point A","time":1795251360000,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/fixture-a"}},
+    {"type":"Feature","id":"fixture-b","geometry":{"type":"Point","coordinates":[26,42,150]},"properties":{"type":"earthquake","mag":4.0,"place":"Synthetic test point B","time":1795251420000,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/fixture-b"}},
+    {"type":"Feature","id":"fixture-c","geometry":{"type":"Point","coordinates":[36,-5,350]},"properties":{"type":"earthquake","mag":2.0,"place":"Synthetic test point C","time":1795251480000,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/fixture-c"}},
+    {"type":"Feature","id":"fixture-d","geometry":{"type":"Point","coordinates":[36.05,-5.02,330]},"properties":{"type":"earthquake","mag":1.5,"place":"Synthetic test point D","time":1795251540000,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/fixture-d"}}
+  ]
+}

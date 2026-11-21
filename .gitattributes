@@ -1,0 +1,5 @@
+# Keep the measured browser assets and fixture hashes reproducible on all checkout platforms.
+site/*.js text eol=lf
+site/*.css text eol=lf
+site/*.html text eol=lf
+tests/browser/*.geojson text eol=lf

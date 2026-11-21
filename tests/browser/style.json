@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "name": "Offline test grid",
+  "glyphs": "http://quakelens.test/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "grid": {
+      "type": "geojson",
+      "data": {
+        "type": "Feature",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [[-180,0],[180,0]],[[-180,30],[180,30]],[[-180,-30],[180,-30]],
+            [[-180,60],[180,60]],[[-180,-60],[180,-60]],
+            [[0,-75],[0,75]],[[-30,-75],[-30,75]],[[30,-75],[30,75]],
+            [[-60,-75],[-60,75]],[[60,-75],[60,75]],[[-90,-75],[-90,75]],[[90,-75],[90,75]]
+          ]
+        }
+      }
+    }
+  },
+  "layers": [
+    {"id":"background","type":"background","paint":{"background-color":"#273b42"}},
+    {"id":"test-grid","type":"line","source":"grid","paint":{"line-color":"#40565c","line-width":1}}
+  ]
+}

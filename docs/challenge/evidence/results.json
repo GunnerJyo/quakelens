@@ -1,0 +1,1089 @@
+{
+  "startedAt": "2026-11-21T16:13:57.532Z",
+  "completedAt": "2026-11-21T16:14:27.173Z",
+  "baselineRevision": "530d8a444a57dff7921502f2ad38db0de67ce4df",
+  "siteAssetSha256": {
+    "baseline": {
+      "/app.js": "83eea60db6a344b02495a712cd68d1dd9e669a7bdbb31116b09bb4b19fe155c9",
+      "/index.html": "907b37ac8e2a588e5fb896d9f6679df166d330d98d423efe1cf0728a5511772b",
+      "/styles.css": "7dcdeee239322a8ee68cb0de9ac21fbf83705dab1650d4d3e19547d8696d0866"
+    },
+    "improved": {
+      "/app.js": "d412c7913aac2e9ab0ff2dc8dab3fe17b7365ce871958306d8dd9d75c2719236",
+      "/catalog.js": "401fff3c061ac4e306096132cbff7801ee982a32137ee3c2b8faf2b64e7e9bf6",
+      "/index.html": "7ce08d25f68842fd7256be0a77bbd20fd3efea010d26c680462f284f43307450",
+      "/styles.css": "d3ad769f9c5d79814ff29c3831c9a346053732e0dfd4a93a35e09d74927ba3eb"
+    }
+  },
+  "fixtureSha256": "8204a1214ba0018b7454ac35e98ded2c28caedefafaf1d3927949ac71f57a327",
+  "frozenApplicationTime": "2026-11-21T15:00:00.000Z",
+  "browsers": {
+    "chromium": "157.0.8103.80",
+    "playwright": "1.56.1",
+    "maplibre": "5.12.0"
+  },
+  "host": {
+    "os": "win32",
+    "release": "10.0.26200",
+    "node": "v22.20.0"
+  },
+  "viewport": [
+    1440,
+    960
+  ],
+  "trialCount": 30,
+  "trialsPerPrimaryCondition": 3,
+  "summary": [
+    {
+      "target": "baseline",
+      "scenario": "healthy",
+      "usable": 3,
+      "trials": 3,
+      "medianMs": 674,
+      "samplesMs": [
+        570,
+        674,
+        1021
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "outage",
+      "usable": 0,
+      "trials": 3,
+      "medianMs": null,
+      "samplesMs": []
+    },
+    {
+      "target": "improved",
+      "scenario": "healthy",
+      "usable": 3,
+      "trials": 3,
+      "medianMs": 433,
+      "samplesMs": [
+        431,
+        433,
+        443
+      ]
+    },
+    {
+      "target": "improved",
+      "scenario": "outage",
+      "usable": 3,
+      "trials": 3,
+      "medianMs": 484,
+      "samplesMs": [
+        449,
+        484,
+        596
+      ]
+    }
+  ],
+  "results": [
+    {
+      "target": "baseline",
+      "scenario": "healthy",
+      "attempt": 1,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 1021,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 1021,
+      "windowSwitches": [
+        {
+          "feed": "all_day",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_month",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_week",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        }
+      ],
+      "clusterClick": {
+        "initialZoom": 1.35,
+        "finalZoom": 1.35,
+        "expanded": false
+      },
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week",
+        "all_day",
+        "all_month",
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "healthy",
+      "attempt": 1,
+      "expected": "live",
+      "source": "LIVE",
+      "updated": "2026-11-21 14:58 UTC · 2m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 431,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 431,
+      "windowSwitches": [
+        {
+          "feed": "all_day",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_month",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_week",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        }
+      ],
+      "clusterClick": {
+        "initialZoom": 1.35,
+        "finalZoom": 6,
+        "expanded": true
+      },
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week",
+        "all_day",
+        "all_month",
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "outage",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 596,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 596,
+      "windowSwitches": [
+        {
+          "feed": "all_day",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_month",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        },
+        {
+          "feed": "all_week",
+          "rows": 4,
+          "renderedPointIds": [
+            "fixture-a",
+            "fixture-b"
+          ]
+        }
+      ],
+      "clusterClick": {
+        "initialZoom": 1.35,
+        "finalZoom": 6,
+        "expanded": true
+      },
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.5 · Synthetic test point A · all_week · cache"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week",
+        "all_day",
+        "all_month",
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week",
+        "all_day",
+        "all_month",
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "outage",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 464,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "outage",
+      "attempt": 2,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 395,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "outage",
+      "attempt": 2,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 484,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 484,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.5 · Synthetic test point A · all_week · cache"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "improved",
+      "scenario": "healthy",
+      "attempt": 2,
+      "expected": "live",
+      "source": "LIVE",
+      "updated": "2026-11-21 14:58 UTC · 2m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 443,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 443,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "healthy",
+      "attempt": 2,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 570,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 570,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "healthy",
+      "attempt": 3,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 674,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 674,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "healthy",
+      "attempt": 3,
+      "expected": "live",
+      "source": "LIVE",
+      "updated": "2026-11-21 14:58 UTC · 2m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 433,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›4Synthetic test point B · all_week · live5m ago · 150 km intermediate›2Synthetic test point C · all_week · live4m ago · 350 km deep›1.5Synthetic test poin",
+      "timeToUsableCatalogMs": 433,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.9 · Synthetic test point A · all_week · live"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "outage",
+      "attempt": 3,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 449,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 449,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": {
+        "magnitudeThreshold": 5.5,
+        "remainingRows": 1,
+        "title": "M 5.5 · Synthetic test point A · all_week · cache"
+      },
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "outage",
+      "attempt": 3,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 419,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "malformed",
+      "attempt": 1,
+      "expected": "acceptedInvalid",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 463,
+      "largest": "—",
+      "listText": "No events in this feed right now.",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "malformed",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 414,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 414,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "no-cache",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 436,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "no-cache",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "UNAVAILABLE",
+      "updated": "",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 417,
+      "largest": "—",
+      "listText": "Earthquake data is unavailable. Select Refresh to try again.",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "stale",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 525,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "stale",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "UNAVAILABLE",
+      "updated": "",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 499,
+      "largest": "—",
+      "listText": "Earthquake data is unavailable. Select Refresh to try again.",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "recovery",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 443,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": {
+        "source": "",
+        "updated": "UPDATED 03:00 PM",
+        "rows": 1,
+        "pointIds": [
+          "fixture-a"
+        ],
+        "clusters": 0,
+        "usableCatalog": true,
+        "observedMs": 699,
+        "largest": "M 5.9",
+        "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›",
+        "elapsedMs": 120
+      },
+      "historyAfterFailure": {
+        "sameWindow": "",
+        "otherWindow": ""
+      },
+      "liveRequests": [
+        "all_week",
+        "all_week",
+        "all_week",
+        "all_day"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "recovery",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 566,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 566,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": {
+        "source": "LIVE",
+        "updated": "2026-11-21 14:58 UTC · 2m old",
+        "rows": 1,
+        "pointIds": [
+          "fixture-a"
+        ],
+        "clusters": 0,
+        "usableCatalog": true,
+        "observedMs": 768,
+        "largest": "M 5.9",
+        "listText": "5.9Synthetic test point A · all_week · live6m ago · 12 km shallow›",
+        "elapsedMs": 40
+      },
+      "historyAfterFailure": {
+        "sameWindow": "No current USGS feed or recent snapshot is available. Last usable catalog for this window: 2026-11-21 14:58 UTC.",
+        "otherWindow": "No current USGS feed or recent snapshot is available."
+      },
+      "liveRequests": [
+        "all_week",
+        "all_week",
+        "all_week",
+        "all_day"
+      ],
+      "snapshotRequests": [
+        "all_week",
+        "all_week",
+        "all_day"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "live-boundary",
+      "attempt": 1,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 542,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live19m ago · 12 km shallow›4Synthetic test point B · all_week · live18m ago · 150 km intermediate›2Synthetic test point C · all_week · live17m ago · 350 km deep›1.5Synthetic test p",
+      "timeToUsableCatalogMs": 542,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "live-boundary",
+      "attempt": 1,
+      "expected": "live",
+      "source": "LIVE",
+      "updated": "2026-11-21 14:45 UTC · 15m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 452,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live19m ago · 12 km shallow›4Synthetic test point B · all_week · live18m ago · 150 km intermediate›2Synthetic test point C · all_week · live17m ago · 350 km deep›1.5Synthetic test p",
+      "timeToUsableCatalogMs": 452,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "live-stale",
+      "attempt": 1,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 472,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · live20m ago · 12 km shallow›4Synthetic test point B · all_week · live19m ago · 150 km intermediate›2Synthetic test point C · all_week · live18m ago · 350 km deep›1.5Synthetic test p",
+      "timeToUsableCatalogMs": 472,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "live-stale",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 466,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 466,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "cache-boundary",
+      "attempt": 1,
+      "expected": "unavailable",
+      "source": "",
+      "updated": "FEED UNAVAILABLE",
+      "rows": 0,
+      "pointIds": [],
+      "clusters": 0,
+      "usableCatalog": false,
+      "observedMs": 475,
+      "largest": "—",
+      "listText": "Could not load the USGS feed. Check your connection and try refresh.Failed to fetch",
+      "timeToUsableCatalogMs": null,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "cache-boundary",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:00 UTC · 60m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 469,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache1h ago · 12 km shallow›4Synthetic test point B · all_week · cache1h ago · 150 km intermediate›2Synthetic test point C · all_week · cache1h ago · 350 km deep›1.5Synthetic test p",
+      "timeToUsableCatalogMs": 469,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    },
+    {
+      "target": "baseline",
+      "scenario": "future-boundary",
+      "attempt": 1,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 516,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · livejust now · 12 km shallow›4Synthetic test point B · all_week · livejust now · 150 km intermediate›2Synthetic test point C · all_week · livejust now · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 516,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "future-boundary",
+      "attempt": 1,
+      "expected": "live",
+      "source": "LIVE",
+      "updated": "2026-11-21 15:05 UTC · 0m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 467,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · livejust now · 12 km shallow›4Synthetic test point B · all_week · livejust now · 150 km intermediate›2Synthetic test point C · all_week · livejust now · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 467,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "baseline",
+      "scenario": "future-rejected",
+      "attempt": 1,
+      "expected": "live",
+      "source": "",
+      "updated": "UPDATED 03:00 PM",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 516,
+      "largest": "M 5.9",
+      "listText": "5.9Synthetic test point A · all_week · livejust now · 12 km shallow›4Synthetic test point B · all_week · livejust now · 150 km intermediate›2Synthetic test point C · all_week · livejust now · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 516,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": []
+    },
+    {
+      "target": "improved",
+      "scenario": "future-rejected",
+      "attempt": 1,
+      "expected": "cache",
+      "source": "CACHED",
+      "updated": "2026-11-21 14:30 UTC · 30m old",
+      "rows": 4,
+      "pointIds": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "clusters": 1,
+      "usableCatalog": true,
+      "observedMs": 502,
+      "largest": "M 5.5",
+      "listText": "5.5Synthetic test point A · all_week · cache34m ago · 12 km shallow›4Synthetic test point B · all_week · cache33m ago · 150 km intermediate›2Synthetic test point C · all_week · cache32m ago · 350 km deep›1.5Synthetic tes",
+      "timeToUsableCatalogMs": 502,
+      "windowSwitches": [],
+      "clusterClick": null,
+      "interaction": null,
+      "recovery": null,
+      "historyAfterFailure": null,
+      "liveRequests": [
+        "all_week"
+      ],
+      "snapshotRequests": [
+        "all_week"
+      ]
+    }
+  ]
+}

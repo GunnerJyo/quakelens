@@ -1,0 +1,25 @@
+# QuakeLens kept the map. The review helped it keep the catalog.
+
+QuakeLens is a public earthquake explorer. S3 and CloudFront deliver the site, Amazon Location supplies its basemap, and MapLibre renders USGS events in the browser. That split made a failure easy to miss. The homepage could answer HTTP 200 and the map could open, while a first-time visitor had no earthquakes to explore.
+
+On November 21, 2026, I asked, “Use the Well-Architected Review skill of Agent Toolkit to review this project.” The review ran in full mode against the original public commit. The installed AWS skill and its eight supporting files matched their pinned upstream revision. Its finding **REL05-BP01** identified a hard dependency on USGS. On an initial failure, Refresh sent another request to the same source, and the S3 origin held no catalog. I chose this finding because a visitor could experience it and a browser test could reproduce it. [Sanitized review record](review-provenance.json) · [AWS guidance](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html)
+
+### What changed
+
+The visitor still gets live USGS data first. A scheduled Lambda independently validates each of the three feed windows and writes a last-known-good snapshot to the existing private S3 origin. On a feed failure, even a new browser can read the appropriate snapshot through CloudFront. The interface shows **CACHED**, the USGS generation time and a warning. After one hour the snapshot expires. A refresh can restore **LIVE** in the same session.
+
+The writer bounds downloads and retries. It checks the feed timestamp, counts, IDs and coordinates before publishing. Conditional writes protect newer data when two runs overlap. A failed monthly refresh can leave the good monthly snapshot intact while the other windows update. [Implementation and operations](operations.md)
+
+### The same failure, twice
+
+The browser test ran the original Git revision and the changed app with the same MapLibre release, synthetic USGS-shaped events, local basemap and fixed clock. It aborted the USGS request inside the browser. Each trial started in a new context. The baseline loaded a usable catalog in **0 of 3** outage trials. The improved build loaded one in **3 of 3**. In the improved build a visitor could filter cached events, open their details, and refresh back to live data when the source returned. With both sources unavailable, or a snapshot older than the policy, the UI reported **UNAVAILABLE**. Both builds passed the healthy control in **3 of 3** trials. [Recorded measurements and screenshots](evidence/summary.md) · [Reproduction instructions](../../tests/browser/README.md)
+
+One separate check used real USGS responses. The exact writer source in CloudFormation produced day, week and month snapshots accepted by the browser validator. The storage was in memory. The paired outage experiment used synthetic fixtures throughout. [Public feed compatibility record](evidence/source-compatibility.json)
+
+A visitor can explore a recent catalog during an upstream interruption, but the snapshot cannot include subsequent events. QuakeLens is an educational explorer. Official agencies provide earthquake warnings. The local measurements demonstrate behavior under the injected fault. This branch has not been deployed to the public URL. [Original public source](https://github.com/GunnerJyo/quakelens) · [Original public application](https://d2ksx722i7d9l2.cloudfront.net/)
+
+**Improved source link:** [Insert the public commit permalink after publishing the reviewed branch.]
+
+**Demonstration video:** [Insert the public URL after uploading the verified local video.]
+
+**Author's timing note.** The review, change and local experiments took place on November 21, before the November 25–30 event listing. Check the official Rules tab for eligibility before using this draft as a submission. [AWS Builder Center event listing](https://builder.aws.com/?refid=camp-th8)

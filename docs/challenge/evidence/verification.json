@@ -1,0 +1,33 @@
+{
+  "verifiedUtc": "2026-11-21T16:19:02.357006+00:00",
+  "scope": "Local source, offline test doubles and isolated Chromium except the separate real-USGS compatibility check.",
+  "javascriptUnitTestsPassed": 9,
+  "pythonWriterAndInfrastructureTestsPassed": 24,
+  "pythonInterpreterChecks": [
+    "3.12.14",
+    "3.13.16"
+  ],
+  "pairedBrowserContextsCompleted": 30,
+  "mobileViewportCheck": "390x844, four cached event rows, visible status/warning/timestamp, successful refresh, zero horizontal overflow",
+  "powerShellScriptParseAndMockedRelease": "passed",
+  "cloudFormationLint": {
+    "version": "1.61.0",
+    "region": "us-east-1",
+    "exitCode": 0
+  },
+  "candidateBrowserAssetHashesMatchTrialRecord": true,
+  "localDocumentationLinksChecked": 32,
+  "sourceScan": {
+    "credentialPatternMatches": 0,
+    "patterns": [
+      "AWS access key ID",
+      "AWS secret assignment",
+      "private key material",
+      "GitHub authentication token"
+    ],
+    "scope": "Candidate text files intended for Git; no secret values emitted."
+  },
+  "realPublicFeedCompatibilityWindows": 3,
+  "awsAccountCallsMade": false,
+  "productionRollout": "Pending authorization, change set inspection and AWS validation."
+}

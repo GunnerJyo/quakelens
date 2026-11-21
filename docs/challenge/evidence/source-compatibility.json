@@ -1,0 +1,24 @@
+{
+  "completedUtc": "2026-11-21T16:07:25.335051+00:00",
+  "windows": [
+    {
+      "window": "all_day",
+      "sourceGeneratedMs": 1795277219000,
+      "count": 245,
+      "snapshotBytes": 175621
+    },
+    {
+      "window": "all_week",
+      "sourceGeneratedMs": 1795277235000,
+      "count": 1855,
+      "snapshotBytes": 1319186
+    },
+    {
+      "window": "all_month",
+      "sourceGeneratedMs": 1795277207000,
+      "count": 9646,
+      "snapshotBytes": 6834355
+    }
+  ],
+  "scope": "Real USGS via the CloudFormation writer source. In-memory conditional object store. Browser validator executed in Node. No AWS account calls."
+}

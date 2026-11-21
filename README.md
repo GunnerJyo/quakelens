@@ -3,10 +3,12 @@
 Explore recent earthquakes around the world through an interactive map. QuakeLens combines the **USGS Earthquake GeoJSON feeds** with **MapLibre GL JS** and **Amazon Location Service** to make seismic activity easier to explore.
 
 <p align="center">
-  <strong>Live app:</strong> <a href="https://d2ksx722i7d9l2.cloudfront.net/">https://d2ksx722i7d9l2.cloudfront.net/</a>
+  <strong>Original public deployment:</strong> <a href="https://d2ksx722i7d9l2.cloudfront.net/">QuakeLens on CloudFront</a>
 </p>
 
 QuakeLens was built for the **AWS Builder Center Weekend Challenge: Map it** (October 30 – November 2, 2026).
+
+The resilience branch adds a first-visit fallback for USGS outages. Under the same injected failure, the original revision loaded a usable catalog in 0/3 fresh browser sessions and this branch loaded one in 3/3. The fixtures and basemap were local. The public deployment has not been updated with this branch. [Review provenance](docs/challenge/review-provenance.json) · [Browser evidence](docs/challenge/evidence/summary.md) · [Deployment and rollback](docs/challenge/operations.md)
 
 ## What you can explore
 
@@ -33,7 +35,15 @@ QuakeLens uses the United States Geological Survey (USGS) public Earthquake GeoJ
 
 Each GeoJSON feature represents an earthquake event. QuakeLens reads the event's point coordinates and properties such as magnitude, place, event time, and event-detail URL. The depth value is taken from the third coordinate in the GeoJSON point geometry.
 
-**Data is fetched directly from USGS by the visitor's browser.** The application does not copy the earthquake feed into its S3 bucket or maintain a separate earthquake database.
+The browser prefers the selected USGS feed. If the live request times out, fails validation, or contains an old response, it tries a validated snapshot for that same window through CloudFront. A scheduled Lambda prepares the snapshots independently of visitors. A first-time visitor can therefore use the fallback with empty browser storage.
+
+| Source shown | What the visitor is viewing |
+|---|---|
+| LIVE | A valid USGS catalog generated within the last 15 minutes. |
+| CACHED | A previously validated USGS catalog generated within the last 60 minutes. The warning and UTC timestamp remain visible while exploring. |
+| UNAVAILABLE | Neither source can provide an acceptable catalog. Refresh retries both paths. |
+
+The clock policy allows five minutes of skew. The browser checks age again while a tab remains open. Generation time describes the catalog, while individual earthquake times describe events. QuakeLens is an educational explorer. For public earthquake warnings, use the responsible official agency.
 
 Source documentation: [USGS Earthquake GeoJSON Feeds](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php).
 
@@ -62,16 +72,19 @@ QuakeLens is a static, browser-based application. It does not require an applica
              Amazon CloudFront       USGS GeoJSON      Amazon Location
                     │                                     Service
                     ▼
-             Private Amazon S3
-                site bucket
+              Private Amazon S3  ◄── validated snapshots ── Lambda ◄── Scheduler
+               site + snapshots                               │
+                                                             ▼
+                                                        USGS GeoJSON
 ```
 
 | Service / technology | Role in QuakeLens |
 |---|---|
-| **Amazon S3** | Stores the static website files in a private bucket. |
+| **Amazon S3** | Stores the static website and one validated snapshot per feed window in the private bucket. |
 | **Amazon CloudFront** | Delivers the website over HTTPS. CloudFront accesses the private S3 origin using Origin Access Control (OAC). |
 | **Amazon Location Service** | Provides the map style and basemap used by the interactive map. |
 | **AWS CloudFormation** | Defines the hosting infrastructure in `infra/template.yaml`. |
+| **AWS Lambda and Amazon EventBridge Scheduler** | Refresh the three fallback objects every 15 minutes. |
 | **USGS GeoJSON** | Supplies the live earthquake dataset directly to the browser. |
 | **MapLibre GL JS** | Renders the interactive map and earthquake data in the browser. |
 
@@ -80,22 +93,25 @@ QuakeLens is a static, browser-based application. It does not require an applica
 1. A visitor opens the CloudFront URL.
 2. CloudFront retrieves the static site assets from the private S3 bucket.
 3. The browser requests the selected earthquake feed from USGS.
-4. MapLibre GL JS displays the earthquake features over the Amazon Location basemap.
+4. If the live response fails validation or retrieval, the browser requests the selected window's snapshot from the distribution and checks its provenance and age. MapLibre GL JS displays the accepted earthquake features over the basemap.
 5. The visitor can filter the displayed events, zoom into clusters, and open event details.
 
-S3 is used for **website hosting**, not as a copy of the live USGS earthquake dataset.
+The same-origin snapshot paths are `/snapshots/all_day.geojson`, `/snapshots/all_week.geojson` and `/snapshots/all_month.geojson`. Scope the site sync so publishing or rolling back assets preserves those objects.
 
 ## Repository structure
 
 ```text
 quakelens/
+├── docs/challenge/            # Provenance, before/after evidence and release instructions
 ├── infra/
-│   └── template.yaml          # AWS hosting infrastructure
+│   └── template.yaml          # Hosting, snapshot writer and schedule
 ├── site/
 │   ├── index.html             # Application page
 │   ├── app.js                 # USGS data, filters, statistics and map logic
+│   ├── catalog.js             # Data validation, timeouts and live/snapshot selection
 │   └── styles.css             # Application styling
 ├── Deploy-QuakeLens.ps1       # Uploads site, generates runtime config and invalidates CloudFront
+├── tests/                     # Browser comparison, writer, infrastructure and release checks
 ├── .gitignore                 # Excludes generated configuration and key files
 └── README.md
 ```
@@ -104,7 +120,7 @@ quakelens/
 
 ## Deployment
 
-The infrastructure and Amazon Location key must exist before running the deployment script. The script does not create the CloudFormation stack or the Location key; it deploys the site to the existing resources.
+The site deployment script expects the stack and restricted Amazon Location key to exist. For this branch, review the CloudFormation change set, deploy and verify the snapshot writer, check all three objects, and then publish assets. [Deployment sequence, permissions and rollback](docs/challenge/operations.md)
 
 ### Prerequisites
 
@@ -139,7 +155,7 @@ The process-level execution-policy change applies only to the current PowerShell
 
 After the invalidation completes, open the CloudFront URL printed by the script. The public website is already deployed at:
 
-**[Open QuakeLens](https://d2ksx722i7d9l2.cloudfront.net/)**
+**[Open the original public QuakeLens deployment](https://d2ksx722i7d9l2.cloudfront.net/)**
 
 ## Security notes
 
@@ -159,7 +175,7 @@ After the invalidation completes, open the CloudFront URL printed by the script.
 - Amazon Location Service
 - Amazon S3, Amazon CloudFront, and AWS CloudFormation
 
-## Challenge submission checklist
+## Original October challenge
 
 For the AWS Builder Center Weekend Challenge: Map it entry, include:
 

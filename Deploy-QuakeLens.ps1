@@ -1,6 +1,12 @@
+param(
+    [string]$Region = "us-east-1",
+    [string]$Stack = "quakelens",
+    [string]$SiteDirectory = (Join-Path $PSScriptRoot "site")
+)
 $ErrorActionPreference = "Stop"
-$region = "us-east-1"
-$stack = "quakelens"
+if (-not (Test-Path -LiteralPath (Join-Path $SiteDirectory "index.html") -PathType Leaf)) {
+    throw "SiteDirectory must contain the release's index.html."
+}
 
 Write-Host "Reading QuakeLens deployment outputs..."
 $bucket = aws cloudformation describe-stacks --stack-name $stack --region $region --query "Stacks[0].Outputs[?OutputKey=='SiteBucketName'].OutputValue | [0]" --output text
@@ -20,12 +26,12 @@ $config = @{
 } | ConvertTo-Json -Compress
 
 $configJs = "window.QUAKELENS_CONFIG = $config;"
-$configPath = Join-Path $PSScriptRoot "site\config.js"
+$configPath = Join-Path $SiteDirectory "config.js"
 Set-Content -Path $configPath -Value $configJs -Encoding utf8
 Remove-Variable key
 
 Write-Host "Uploading site files to private S3 origin..."
-aws s3 sync (Join-Path $PSScriptRoot "site") "s3://$bucket/" --delete --region $region
+aws s3 sync $SiteDirectory "s3://$bucket/" --delete --exclude "snapshots/*" --region $region
 if ($LASTEXITCODE -ne 0) { throw "S3 upload failed." }
 
 Write-Host "Invalidating CloudFront cache..."

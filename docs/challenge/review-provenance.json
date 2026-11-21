@@ -1,0 +1,88 @@
+{
+  "workload": "QuakeLens",
+  "review_date_utc": "2026-11-21",
+  "review_scope": "Full, read-only source review of the public project's application, infrastructure template, deployment script and documentation. The review used no AWS account inventory or production telemetry.",
+  "skill": {
+    "invocation": "Use the Well-Architected Review skill of Agent Toolkit to review this project.",
+    "name": "aws-well-architected-review",
+    "plugin": "aws-core",
+    "plugin_version": "1.3.0",
+    "repository": "https://github.com/aws/agent-toolkit-for-aws",
+    "source_commit": "947a491774eed33d2a117bbecea50debc6ac1a20",
+    "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/947a491774eed33d2a117bbecea50debc6ac1a20/skills/core-skills/aws-well-architected-review/SKILL.md",
+    "skill_md_sha256": "1a8db5f2b766339843c08cfc1083466849e4785476b0fa1eb1a8ce617f9414a1",
+    "verification": "All nine files in the installed review skill matched the pinned upstream skill directory."
+  },
+  "baseline": {
+    "repository": "https://github.com/GunnerJyo/quakelens",
+    "public_branch": "main",
+    "commit": "530d8a444a57dff7921502f2ad38db0de67ce4df",
+    "git_tree": "bc2e86a5d92e27d024210cf19c28241285f055df",
+    "source_url": "https://github.com/GunnerJyo/quakelens/tree/530d8a444a57dff7921502f2ad38db0de67ce4df",
+    "verified_at_utc": "2026-11-21T15:44:18Z",
+    "clean_at_review_start": true
+  },
+  "framework_inventory": {
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json",
+    "retrieved_at_utc": "2026-11-21T15:45:32.1667775Z",
+    "source_sha256": "1e0f6b4dd4355899f3f8883fc893ea8876afbbb57934fb2f49c4429b71e66707",
+    "taxonomy": "Cloud Foundations plus the six workload pillars",
+    "questions_assessed": 57,
+    "distinct_best_practices_assessed": 261,
+    "coverage_check": "Every question and best-practice ID matched the frozen inventory, with one assessment per best practice."
+  },
+  "selected_finding": {
+    "pillar": "Reliability",
+    "best_practice_id": "REL05-BP01",
+    "aws_reference": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html",
+    "assessment_method": "Inspection of the pinned baseline source",
+    "user_impact": "A visitor opening QuakeLens during a USGS feed outage can load the site but has no earthquake catalog to explore. Refresh requests the same upstream feed.",
+    "recommendation": "When the live request fails, serve a validated last-known-good snapshot for the selected time window, label it as cached, and show the source timestamp. If it exceeds an explicit age limit, show that the catalog is unavailable.",
+    "baseline_evidence": [
+      {
+        "file": "site/app.js",
+        "line": 11,
+        "url": "https://github.com/GunnerJyo/quakelens/blob/530d8a444a57dff7921502f2ad38db0de67ce4df/site/app.js#L11",
+        "observation": "The in-memory event arrays start empty."
+      },
+      {
+        "file": "site/app.js",
+        "line": 60,
+        "url": "https://github.com/GunnerJyo/quakelens/blob/530d8a444a57dff7921502f2ad38db0de67ce4df/site/app.js#L60",
+        "observation": "The browser requests the USGS feed with cache disabled. A failed request displays an error and offers a refresh."
+      },
+      {
+        "file": "site/app.js",
+        "line": 64,
+        "url": "https://github.com/GunnerJyo/quakelens/blob/530d8a444a57dff7921502f2ad38db0de67ce4df/site/app.js#L64",
+        "observation": "The refresh control calls the same feed loader."
+      },
+      {
+        "file": "README.md",
+        "line": 36,
+        "url": "https://github.com/GunnerJyo/quakelens/blob/530d8a444a57dff7921502f2ad38db0de67ce4df/README.md#L36",
+        "observation": "The project documents direct retrieval from USGS and stores no earthquake-feed copy in S3."
+      }
+    ]
+  },
+  "public_endpoint_observation": {
+    "time_utc": "2026-11-21T15:50:02Z",
+    "request": "Unauthenticated HTTPS HEAD",
+    "url": "https://d2ksx722i7d9l2.cloudfront.net/",
+    "status_code": 200,
+    "observation_scope": "The homepage responded to a header-only request. The deployed revision and browser behavior were unverified."
+  },
+  "challenge_timing": {
+    "user_supplied_window_opens": "2026-11-25T00:00:00-08:00",
+    "user_supplied_window_closes": "2026-11-30T23:59:00-08:00",
+    "timing": "The review was performed before the stated challenge window.",
+    "eligibility": "Eligibility of work performed on November 21 is unverified."
+  },
+  "implementation_handoff": {
+    "as_of": "Completion of the source review",
+    "implementation_status": "Proposed remediation",
+    "feature_tests": "Browser outage, fallback and recovery tests had not been executed at this checkpoint.",
+    "production_deployment": "No production changes were made for this review.",
+    "validation_to_run": "Replay the same first-load USGS failure on the pinned baseline and the improved build. Check catalog usability, snapshot age and source labeling, behavior when both sources fail, and recovery when USGS returns."
+  }
+}
