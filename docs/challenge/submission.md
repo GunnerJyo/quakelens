@@ -22,4 +22,4 @@ A visitor can explore a recent catalog during an upstream interruption, but the 
 
 **Demonstration video.** [QuakeLens before and after, 2 minutes 42 seconds (MP4)](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
 
-**Author's timing note.** The review, change and local experiments took place on November 21, before the November 25–30 event listing. Check the official Rules tab for eligibility before using this draft as a submission. [AWS Builder Center event listing](https://builder.aws.com/?refid=camp-th8)
+**Project timing.** The review, change and local experiments took place on November 21, 2026. The challenge terms require participants to run the review and implement the change during the submission period, which began four days later on November 25. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)

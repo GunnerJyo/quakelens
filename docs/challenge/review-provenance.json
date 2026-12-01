@@ -76,7 +76,11 @@
     "user_supplied_window_opens": "2026-11-25T00:00:00-08:00",
     "user_supplied_window_closes": "2026-11-30T23:59:00-08:00",
     "timing": "The review was performed before the stated challenge window.",
-    "eligibility": "Eligibility of work performed on November 21 is unverified."
+    "rules_checked_on": "2026-12-01",
+    "rules_url": "https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules",
+    "rules_window_opens": "2026-11-25T00:00:00-08:00",
+    "rules_window_closes": "2026-11-30T13:00:00-08:00",
+    "eligibility": "The terms require the skill run, implementation and submission during the submission period. The documented November 21 review and implementation predate the opening."
   },
   "implementation_handoff": {
     "as_of": "Completion of the source review",

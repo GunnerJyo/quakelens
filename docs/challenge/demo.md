@@ -56,7 +56,7 @@ The review and local experiment took place on November 21, 2026, before the stat
 - [x] Retain the matched browser controls, per-trial outcomes and cold-start denominators. [Paired machine-readable results](evidence/results.json) · [Measurement summary](evidence/summary.md)
 - [x] Show a genuine failed original load, cached warning, interactive catalog, stale refusal and recovered live state. [Browser captures](evidence/)
 - [x] Publish the improved revision and the 2:42 MP4 on GitHub.
-- [ ] Check the official Rules tab for eligibility of the November 21 review and implementation before submitting.
+- [x] Check the official Rules tab. The November 21 review and implementation predate the required period. GitHub hosts this recording as project evidence. The terms require a contest video to be public on YouTube, Vimeo, Facebook Video or Youku. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)
 
 **Public original project.** [GunnerJyo/quakelens](https://github.com/GunnerJyo/quakelens)
 
