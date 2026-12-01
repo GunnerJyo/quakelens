@@ -1,5 +1,7 @@
 # QuakeLens Resilience
 
+**Latest full review · December 1, 2026.** A second AWS Agent Toolkit review confirmed the fallback in the implemented source. In a fresh run, three of three new browser sessions recovered from a simulated USGS outage. Median time to a usable catalog was 551 ms. The original revision recovered in zero of three sessions. [December 1 review record](review-2026-12-01.json) · [December 1 browser trials](evidence/browser-2026-12-01.json)
+
 QuakeLens's original CloudFront site could load during a USGS outage while the visitor's catalog stayed empty. The official Agent Toolkit review surfaced **REL05-BP01**. This branch makes the feed a recoverable dependency for first-time visitors. In a controlled initial-load outage, usable catalogs went from **0/3 to 3/3**. Both revisions displayed usable catalogs in all three healthy controls.
 
 | Artifact | What it establishes |
@@ -40,7 +42,7 @@ For the paired browser run, install the locked dependencies in `tests/browser` a
 - **Local implementation and checks completed.** The interface exposes live, cached and unavailable states. The writer's validation and conditional writes are tested against in-memory storage. The original bucket, OAC and distribution retain their logical IDs. The additional IAM grants target specific snapshot objects, log group and function.
 - **Costs are estimates.** The scheduler, logging and writer charges depend on runtime and usage. Snapshot delivery varies with outage traffic and visitor regions.
 - **Deployment requires approval.** The production account, effective IAM, change set, first three real S3 writes, edge age behavior and production rollback have not been exercised for this branch. The existing public URL was checked separately with a header-only request.
-- **Challenge timing.** The review, implementation and experiments took place November 21, 2026. The written terms require the review, implementation and submission during a period beginning November 25. This work falls outside that period. The terms give November 30 at 1:00 p.m. Pacific as the closing time. The event header lists 11:59 p.m. Pacific that day. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)
+- **Challenge timing.** The original review, implementation and first experiments took place November 21, 2026. The post-implementation review and repeat experiments took place December 1 in India. The challenge terms required the review, implementation and submission between November 25 and November 30 at 1:00 p.m. Pacific. The event header listed 11:59 p.m. Pacific on November 30. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)
 - **Public project materials.** The GitHub package includes the reviewed code and the 2:42 film. For a contest entry, the terms require a public video on YouTube, Vimeo, Facebook Video or Youku. [Improved source](https://github.com/GunnerJyo/quakelens/tree/dd893bc024fa37d91305beaa8df244a519217365) · [Download the narrated MP4](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
 
 ### Judging criteria

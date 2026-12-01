@@ -1,5 +1,7 @@
 # QuakeLens kept the map. The review helped it keep the catalog.
 
+**Latest review · December 1, 2026.** I reran the official AWS Agent Toolkit review on the implemented branch and repeated the local outage experiment. The original revision loaded a usable catalog in 0 of 3 trials. The improved revision loaded one in 3 of 3, with a median of 551 ms. [December 1 review](review-2026-12-01.json) · [Per-trial measurements](evidence/browser-2026-12-01.json)
+
 QuakeLens is a public earthquake explorer. S3 and CloudFront deliver the site, Amazon Location supplies its basemap, and MapLibre renders USGS events in the browser. That split made a failure easy to miss. The homepage could answer HTTP 200 and the map could open, while a first-time visitor had no earthquakes to explore.
 
 On November 21, 2026, I asked, “Use the Well-Architected Review skill of Agent Toolkit to review this project.” The review ran in full mode against the original public commit. The installed AWS skill and its eight supporting files matched their pinned upstream revision. Its finding **REL05-BP01** identified a hard dependency on USGS. On an initial failure, Refresh sent another request to the same source, and the S3 origin held no catalog. I chose this finding because a visitor could experience it and a browser test could reproduce it. [Sanitized review record](review-provenance.json) · [AWS guidance](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html)
@@ -22,4 +24,4 @@ A visitor can explore a recent catalog during an upstream interruption, but the 
 
 **Demonstration video.** [QuakeLens before and after, 2 minutes 42 seconds (MP4)](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
 
-**Project timing.** The review, change and local experiments took place on November 21, 2026. The challenge terms require participants to run the review and implement the change during the submission period, which began four days later on November 25. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)
+**Project timing.** The original review, implementation and first local experiments took place on November 21, 2026. The December 1 follow-up assessed the existing fix. The challenge terms required the review and implementation during the submission period beginning November 25. [Official Rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=rules)

@@ -1,0 +1,52 @@
+{
+  "workload": "QuakeLens",
+  "review_date": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "review_type": "Full post-implementation source review",
+  "reviewed_commit": "586796bd614e4b27dbff70bfdeb33e2045b3bafb",
+  "reviewed_tree": "b67188a3bc9381d2fca84d3ddd723db8fa87d79f",
+  "source_url": "https://github.com/GunnerJyo/quakelens/tree/586796bd614e4b27dbff70bfdeb33e2045b3bafb",
+  "skill": {
+    "plugin": "aws-core",
+    "version": "1.3.0",
+    "name": "aws-well-architected-review",
+    "skill_md_sha256": "1a8db5f2b766339843c08cfc1083466849e4785476b0fa1eb1a8ce617f9414a1",
+    "upstream": "https://github.com/aws/agent-toolkit-for-aws/blob/947a491774eed33d2a117bbecea50debc6ac1a20/skills/core-skills/aws-well-architected-review/SKILL.md"
+  },
+  "framework": {
+    "inventory": "https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json",
+    "retrieved_at_utc": "2026-12-01T05:47:45.9720246Z",
+    "source_sha256": "1e0f6b4dd4355899f3f8883fc893ea8876afbbb57934fb2f49c4429b71e66707",
+    "scope": "Cloud Foundations and the six workload pillars",
+    "distinct_categories_checked": 57,
+    "distinct_best_practices_checked": 261,
+    "coverage": "Every practice in the freshly validated inventory received one assessment.",
+    "additional_lens": "AWS Serverless Applications Lens for the scheduled snapshot writer"
+  },
+  "prior_review": "review-provenance.json",
+  "original_review_and_implementation_date": "2026-11-21",
+  "selected_finding_reassessment": {
+    "id": "REL05-BP01",
+    "status": "Implemented",
+    "scope": "USGS catalog dependency in the reviewed source and locally tested browser.",
+    "evidence": ["site/catalog.js:96", "infra/template.yaml:264", "site/app.js:131"],
+    "limits": "A previously published, valid snapshot is required. After one hour the browser reports that the catalog is unavailable. The measured experiment provides a local basemap and renderer."
+  },
+  "verification": {
+    "results": "evidence/browser-2026-12-01.json",
+    "started_at_utc": "2026-12-01T05:48:24.087Z",
+    "completed_at_utc": "2026-12-01T05:48:55.923Z",
+    "browser_trials_completed": 30,
+    "outage_baseline": {"usable": 0, "attempts": 3},
+    "outage_reviewed": {"usable": 3, "attempts": 3, "median_ms": 551},
+    "healthy_baseline": {"usable": 3, "attempts": 3},
+    "healthy_reviewed": {"usable": 3, "attempts": 3},
+    "fixture_clock_utc": "2026-11-21T15:00:00.000Z",
+    "fixture_clock_reason": "The harness uses the same synthetic event times and freshness thresholds in both comparison runs.",
+    "javascript_tests_passed": 9,
+    "python_writer_and_infrastructure_tests_passed": 24,
+    "powershell_mock_release": "passed",
+    "cloudformation_lint": "passed",
+    "environment": "Local controlled conditions. AWS deployment, effective account permissions and production performance were outside the review."
+  }
+}

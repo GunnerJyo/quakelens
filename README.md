@@ -10,6 +10,8 @@ QuakeLens was built for the **AWS Builder Center Weekend Challenge: Map it** (Oc
 
 The resilience branch adds a first-visit fallback for USGS outages. Under the same injected failure, the original revision loaded a usable catalog in 0/3 fresh browser sessions and this branch loaded one in 3/3. The fixtures and basemap were local. The public deployment has not been updated with this branch. [Review provenance](docs/challenge/review-provenance.json) · [Browser evidence](docs/challenge/evidence/summary.md) · [Deployment and rollback](docs/challenge/operations.md)
 
+**Latest Well-Architected review · December 1, 2026.** The official AWS Agent Toolkit reviewed the implemented branch. The new local outage comparison reproduced the recovery in all three fresh sessions, with a median of 551 ms. [December 1 review and measurements](docs/challenge/review-2026-12-01.json)
+
 ## What you can explore
 
 - **Global earthquake map** with clustered markers at lower zoom levels.
