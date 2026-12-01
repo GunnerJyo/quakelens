@@ -40,7 +40,7 @@ For the paired browser run, install the locked dependencies in `tests/browser` a
 - **Local implementation and checks completed.** The interface exposes live, cached and unavailable states. The writer's validation and conditional writes are tested against in-memory storage. The original bucket, OAC and distribution retain their logical IDs. The additional IAM grants target specific snapshot objects, log group and function.
 - **Costs are estimates.** The scheduler, logging and writer charges depend on runtime and usage. Snapshot delivery varies with outage traffic and visitor regions.
 - **Deployment requires approval.** The production account, effective IAM, change set, first three real S3 writes, edge age behavior and production rollback have not been exercised for this branch. The existing public URL was checked separately with a header-only request.
-- **Submission remains a draft.** The local film is 2:42. Publication of the branch and video, insertion of their public links, and submission are pending. This work was performed November 21 before the advertised November 25–30 window. Early-work eligibility and exact clock rules remain unverified.
+- **Submission remains a draft.** The reviewed code and 2:42 film are public. The review, implementation and experiments took place November 21, before the advertised November 25–30 window. Eligibility for that earlier work still needs confirmation. [Improved source](https://github.com/GunnerJyo/quakelens/tree/dd893bc024fa37d91305beaa8df244a519217365) · [Narrated MP4](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
 
 ### Judging criteria
 

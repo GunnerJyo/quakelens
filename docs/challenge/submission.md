@@ -18,8 +18,8 @@ One separate check used real USGS responses. The exact writer source in CloudFor
 
 A visitor can explore a recent catalog during an upstream interruption, but the snapshot cannot include subsequent events. QuakeLens is an educational explorer. Official agencies provide earthquake warnings. The local measurements demonstrate behavior under the injected fault. This branch has not been deployed to the public URL. [Original public source](https://github.com/GunnerJyo/quakelens) · [Original public application](https://d2ksx722i7d9l2.cloudfront.net/)
 
-**Improved source link:** [Insert the public commit permalink after publishing the reviewed branch.]
+**Improved source code.** [Reviewed implementation on GitHub](https://github.com/GunnerJyo/quakelens/tree/dd893bc024fa37d91305beaa8df244a519217365)
 
-**Demonstration video:** [Insert the public URL after uploading the verified local video.]
+**Demonstration video.** [QuakeLens before and after, 2 minutes 42 seconds (MP4)](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
 
 **Author's timing note.** The review, change and local experiments took place on November 21, before the November 25–30 event listing. Check the official Rules tab for eligibility before using this draft as a submission. [AWS Builder Center event listing](https://builder.aws.com/?refid=camp-th8)

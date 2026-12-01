@@ -55,10 +55,11 @@ The review and local experiment took place on November 21, 2026, before the stat
 - [x] Illustrate the read fallback and the conditional snapshot write from the implementation. [Reader](../../site/catalog.js) · [CloudFormation source](../../infra/template.yaml)
 - [x] Retain the matched browser controls, per-trial outcomes and cold-start denominators. [Paired machine-readable results](evidence/results.json) · [Measurement summary](evidence/summary.md)
 - [x] Show a genuine failed original load, cached warning, interactive catalog, stale refusal and recovered live state. [Browser captures](evidence/)
-- [ ] Before publishing, replace the following placeholders with publicly accessible links for the improved revision and the uploaded video. Confirm the official Rules tab permits work from the recorded dates.
+- [x] Publish the improved revision and the 2:42 MP4 on GitHub.
+- [ ] Check the official Rules tab for eligibility of the November 21 review and implementation before submitting.
 
 **Public original project.** [GunnerJyo/quakelens](https://github.com/GunnerJyo/quakelens)
 
-**Public improved code.** `[Add the published PR or immutable candidate commit URL]`
+**Public improved code.** [Reviewed implementation](https://github.com/GunnerJyo/quakelens/tree/dd893bc024fa37d91305beaa8df244a519217365)
 
-**Public demo video.** `[Add the uploaded MP4 URL]`
+**Public demo video.** [Narrated MP4](https://raw.githubusercontent.com/GunnerJyo/quakelens/dea1f0e6b3fc3cb4fd6da096f885c418f6f0f589/docs/challenge/QuakeLens-demo.mp4)
